@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MÉTODO SHEIKS</title>
+<style>
+body { margin:0; padding:0; font-family:"Courier New", monospace; background:#000; color:#fff; text-align:center; overflow:hidden; }
+canvas { position:fixed; top:0; left:0; z-index:-2; }
+#skull { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); opacity:0.1; width:300px; z-index:-1; animation:skullMove 3s infinite alternate; }
+@keyframes skullMove { 0% { transform:translate(-50%,-50%) scale(1); opacity:0.1;} 50% { transform:translate(-50%,-50%) scale(1.05); opacity:0.15;} 100% { transform:translate(-50%,-50%) scale(1); opacity:0.1;} }
+
+#timer { font-size:2em; color:#ff5555; margin-top:40px; font-weight:bold; text-shadow:0 0 10px #ff0000; }
+h1 { margin-top:20px; font-size:2.5em; color:#00ff99; text-shadow:0 0 15px #00ff99; }
+h1.glitch { animation: glitch 0.3s infinite; }
+@keyframes glitch {
+  0% { text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff; }
+  25% { text-shadow: -2px 0 #ff00ff, 2px 0 #00ffff; }
+  50% { text-shadow: 2px 2px #ff00ff, -2px -2px #00ffff; }
+  75% { text-shadow: -2px 2px #ff00ff, 2px -2px #00ffff; }
+  100% { text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff; }
+}
+
+.desc { margin-top:15px; font-size:1.1em; color:#ffcc00; font-weight:bold; text-shadow:0 0 10px #000; }
+
+.button { display:inline-block; background:#00ff99; color:#000; padding:15px 35px; margin-top:40px; border-radius:10px; text-decoration:none; font-weight:bold; font-size:1.2em; cursor:pointer; box-shadow:0 0 20px #00ff99; transition:0.3s; animation: neonPulse 1.5s infinite alternate; position:relative; overflow:hidden;}
+.button:hover { background:#00cc77; box-shadow:0 0 30px #00cc77; }
+
+@keyframes neonPulse {
+  0% { box-shadow: 0 0 20px #00ff99, 0 0 30px #00ff99, 0 0 40px #00ff99; }
+  50% { box-shadow: 0 0 40px #00ff99, 0 0 60px #00ff99, 0 0 80px #00ff99; }
+  100% { box-shadow: 0 0 20px #00ff99, 0 0 30px #00ff99, 0 0 40px #00ff99; }
+}
+
+.lock { display:inline-block; margin-right:10px; transition:transform 0.3s ease; }
+.unlock { transform:rotate(-20deg) translateY(-5px); color:#ffcc00; }
+
+footer { margin-top:100px; font-size:0.9em; color:#aaa; text-shadow:0 0 5px #000; }
+footer a { color:#00ff99; text-decoration:none; }
+
+.particle { position:absolute; width:4px; height:4px; background:#0f0; border-radius:50%; opacity:0.8; pointer-events:none; }
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+<img id="skull" src="https://i.ibb.co/5Y1BrxH/hacker-skull.jpg" alt="Caveira Hacker">
+
+<div id="timer">15:00</div>
+<h1 id="title"></h1>
+<p class="desc" id="desc"></p>
+
+<a id="secretButton" class="button">
+<span id="lockIcon" class="lock">🔒</span> LIBERAR ACESSO
+</a>
+
+<audio id="hackSound" src="https://freesound.org/data/previews/316/316847_4939433-lq.mp3"></audio>
+<audio id="beep" src="https://freesound.org/data/previews/331/331912_3248244-lq.mp3"></audio>
+
+<footer>
+<p>Instagram: <a href="https://instagram.com/22_juliow7" target="_blank">@22_juliow7</a></p>
+<p>Suporte 24H</p>
+</footer>
+
+<script>
+// Cronômetro com beep
+let time = 15*60;
+const timerElement = document.getElementById("timer");
+setInterval(()=>{
+  let m=Math.floor(time/60),s=time%60;s=s<10?"0"+s:s;
+  timerElement.textContent=`${m}:${s}`;
+  if(time>0)time--;
+  document.getElementById("beep").play();
+},1000);
+
+// Cadeado
+const button=document.getElementById("secretButton"),lockIcon=document.getElementById("lockIcon"),hackSound=document.getElementById("hackSound");
+button.addEventListener("click",e=>{
+  e.preventDefault();
+  lockIcon.textContent="🔓";
+  lockIcon.classList.add("unlock");
+  hackSound.play();
+  createParticles(button);
+  setTimeout(()=>{window.location.href="https://pay.kiwify.com.br/u9DlJQY";},600);
+});
+
+// Partículas no clique
+function createParticles(el){
+  for(let i=0;i<15;i++){
+    let particle=document.createElement("div");
+    particle.classList.add("particle");
+    document.body.appendChild(particle);
+    let rect=el.getBoundingClientRect();
+    particle.style.left=rect.left + rect.width/2 + "px";
+    particle.style.top=rect.top + rect.height/2 + "px";
+    let x=(Math.random()-0.5)*200;
+    let y=(Math.random()-0.5)*200;
+    particle.animate([{transform:`translate(0,0)`},{transform:`translate(${x}px,${y}px)`, opacity:0}],{duration:600, easing:"ease-out"});
+    setTimeout(()=>particle.remove(),600);
+  }
+}
+
+// Efeito Matrix simplificado
+const canvas=document.getElementById("matrix"),ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+const letters="01ABCDEFGHIJKLMNOPQRSTUVWXYZ$%&@#".split(""),fontSize=14,columns=Math.floor(canvas.width/fontSize),drops=[];
+for(let i=0;i<columns;i++)drops[i]=1;
+function draw(){ctx.fillStyle="rgba(0,0,0,0.05)";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#0F0";ctx.font=fontSize+"px monospace";for(let i=0;i<drops.length;i++){ctx.fillText(letters[Math.floor(Math.random()*letters.length)],i*fontSize,drops[i]*fontSize);drops[i]++;if(drops[i]*fontSize>canvas.height&&Math.random()>0.975)drops[i]=0;}}
+setInterval(draw,35);
+window.addEventListener("resize",()=>{canvas.width=window.innerWidth; canvas.height=window.innerHeight;});
+
+// Máquina de escrever com glitch
+function typeWriter(text,id,delay=80,glitch=false){
+  let i=0;
+  const el=document.getElementById(id);
+  function typing(){
+    if(i<text.length){
+      el.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(typing,delay);
+      if(glitch){el.classList.add("glitch"); setTimeout(()=>{el.classList.remove("glitch");},150);}
+    } else if(glitch){
+      setInterval(()=>{el.classList.toggle("glitch");},400);
+    }
+  }
+  typing();
+}
+window.addEventListener("load",()=>{
+  typeWriter("MÉTODO SHEIKS","title",120,true);
+  setTimeout(()=>{typeWriter("🚨 MÉTODO SECRETO TRADER ± IA 🤖 🚨","desc",70,true);},2000);
+});
+</script>
+</body>
+</html>
